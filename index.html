@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmlens — Embedded Memory Map</title>
+<meta name="description" content="Embedded Memory Map: Flash and RAM usage from IAR, Keil and GNU linker map files, inside JetBrains IDEs.">
+<style>
+  :root { --fg:#1d1f23; --muted:#5b616b; --line:#e3e6ea; --accent:#d9480f; --bg:#ffffff; --soft:#f6f7f9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6e8eb; --muted:#9aa1ab; --line:#2c3036; --accent:#ff8a4c; --bg:#16181c; --soft:#1e2126; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:960px; margin:0 auto; padding:48px 24px 64px; }
+  header p { color:var(--muted); margin:.25rem 0 0; }
+  h1 { font-size:2.2rem; margin:0; letter-spacing:-.01em; }
+  h2 { font-size:1.35rem; margin:3rem 0 1rem; }
+  .brand { font-weight:600; color:var(--accent); letter-spacing:.04em; text-transform:uppercase; font-size:.85rem; }
+  .cta { display:inline-block; margin-top:1.5rem; padding:.7rem 1.2rem; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  ul.features { padding-left:1.2rem; }
+  ul.features li { margin:.4rem 0; }
+  figure { margin:1.5rem 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
+  figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border-bottom:1px solid var(--line); padding:.5rem .25rem; text-align:left; vertical-align:top; }
+  footer { margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  a { color:var(--accent); }
+  code { background:var(--soft); padding:.1rem .35rem; border-radius:4px; font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Firmlens</div>
+    <h1>Embedded Memory Map</h1>
+    <p>See where every byte of your firmware goes, and what changed since the last build.</p>
+        <span class="cta">Coming soon to JetBrains Marketplace</span>
+  </header>
+
+  <figure>
+    <img src="img/1-regions-budget.png" alt="Memory Map tool window showing Flash and RAM usage per region with a budget warning">
+    <figcaption>Usage per memory region, with a per-region budget and a warning when a build crosses it.</figcaption>
+  </figure>
+
+  <h2>What it does</h2>
+  <p>Embedded Memory Map reads the linker <code>.map</code> file your build already produces and shows Flash and RAM
+  usage inside CLion, IntelliJ IDEA and other IntelliJ-based IDEs. No extra build step, no upload: everything stays on your machine.</p>
+  <ul class="features">
+    <li><b>Region usage</b>: used, free and percentage for every memory region.</li>
+    <li><b>Per-file and per-function breakdown</b>: which object files, functions and arrays take the space.</li>
+    <li><b>Build-to-build diff</b>: the map reloads after each build and shows what grew or shrank.</li>
+    <li><b>Memory budgets</b>: a limit per region and per build, shared with your team through the project settings.</li>
+    <li><b>Failed links explained</b>: IAR maps from a failed link are flagged and never used as the baseline.</li>
+  </ul>
+
+  <figure>
+    <img src="img/2-symbols.png" alt="Largest functions and variables in a memory region">
+    <figcaption>The largest functions and variables in each region.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/3-build-diff.png" alt="Comparison against a saved release map">
+    <figcaption>Compare any build with a saved map, for example your last release.</figcaption>
+  </figure>
+
+  <h2>Supported linkers</h2>
+  <table>
+    <tr><th>Toolchain</th><th>Map file</th></tr>
+    <tr><td>IAR Embedded Workbench</td><td>IAR ILINK <code>.map</code></td></tr>
+    <tr><td>Keil MDK</td><td>Arm Compiler armlink <code>.map</code></td></tr>
+    <tr><td>GCC toolchains</td><td>GNU ld <code>-Wl,-Map=firmware.map</code></td></tr>
+  </table>
+
+  <h2>Privacy</h2>
+  <p>The plugin does not collect, send or store any personal data or project data. Map files are read locally and
+  nothing leaves your computer. Licensing is handled by JetBrains Marketplace.</p>
+
+  <h2>Support</h2>
+  <p>Questions, bug reports and feature requests: <a href="mailto:firmlens.dev@gmail.com">firmlens.dev@gmail.com</a>.
+  If a map file is not recognized, a short description of the toolchain and version helps; please do not send
+  map files that contain confidential information.</p>
+
+  <footer>
+    <p><a href="eula.html">End User License Agreement</a></p>
+    <p>IAR Embedded Workbench is a trademark of IAR Systems AB. Keil and Arm are trademarks of Arm Limited.
+    JetBrains, CLion and IntelliJ IDEA are trademarks of JetBrains s.r.o. Firmlens is not affiliated with or endorsed by them.</p>
+  </footer>
+</main>
+</body>
+</html>
