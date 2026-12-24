@@ -35,13 +35,13 @@
   <header>
     <div class="brand">Firmlens</div>
     <h1>Embedded Memory Map</h1>
-    <p>See where every byte of your firmware goes, and what changed since the last build.</p>
+    <p>See where every byte of your firmware goes.</p>
         <span class="cta">Coming soon to JetBrains Marketplace</span>
   </header>
 
   <figure>
-    <img src="img/1-regions-budget.png" alt="Memory Map tool window showing Flash and RAM usage per region with a budget warning">
-    <figcaption>Usage per memory region, with a per-region budget and a warning when a build crosses it.</figcaption>
+    <img src="img/1-regions.png" alt="Memory Map tool window showing Flash and RAM usage per region and per object file">
+    <figcaption>Usage per memory region, and the object files that take the space.</figcaption>
   </figure>
 
   <h2>What it does</h2>
@@ -50,9 +50,13 @@
   <ul class="features">
     <li><b>Region usage</b>: used, free and percentage for every memory region.</li>
     <li><b>Per-file and per-function breakdown</b>: which object files, functions and arrays take the space.</li>
-    <li><b>Build-to-build diff</b>: the map reloads after each build and shows what grew or shrank.</li>
-    <li><b>Memory budgets</b>: a limit per region and per build, shared with your team through the project settings.</li>
-    <li><b>Failed links explained</b>: IAR maps from a failed link are flagged and never used as the baseline.</li>
+    <li><b>Failed links explained</b>: IAR maps from a failed link are flagged with the blocks that did not fit.</li>
+  </ul>
+  <p><b>Coming in Pro</b> (everything above stays free):</p>
+  <ul class="features">
+    <li>Build-to-build diff with automatic reload after each build</li>
+    <li>Comparison against a saved map, for example your last release</li>
+    <li>Memory budgets with warnings, and a build history chart</li>
   </ul>
 
   <figure>
@@ -60,8 +64,8 @@
     <figcaption>The largest functions and variables in each region.</figcaption>
   </figure>
   <figure>
-    <img src="img/3-build-diff.png" alt="Comparison against a saved release map">
-    <figcaption>Compare any build with a saved map, for example your last release.</figcaption>
+    <img src="img/3-keil-files.png" alt="Keil MDK map file with usage per region and per object file">
+    <figcaption>Keil MDK (armlink) maps, including compressed RW data.</figcaption>
   </figure>
 
   <h2>Supported linkers</h2>
